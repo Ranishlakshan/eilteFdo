@@ -11,7 +11,7 @@ import Contact from './pages/Contact'
 function App() {
   return (
     <Router>
-      <div className="flex flex-col min-h-screen bg-white">
+      <div className="flex min-h-screen flex-col bg-transparent text-white">
         <Navigation />
         <main className="flex-grow">
           <Routes>

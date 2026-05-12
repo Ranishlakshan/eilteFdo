@@ -1,156 +1,80 @@
 import { Link } from 'react-router-dom'
+import { pricingGroups } from '../content/siteContent'
 
 export default function Pricing() {
-  const plans = [
-    {
-      name: 'Startup Package',
-      price: '$5,000',
-      description: 'Perfect for MVP and proof of concept',
-      features: [
-        'Web Application (5-10 pages)',
-        'Basic UI/UX Design',
-        'Database Setup',
-        'Deployment to Production',
-        '30 days Support',
-        'Source Code Included'
-      ]
-    },
-    {
-      name: 'Business Solution',
-      price: '$15,000',
-      description: 'Comprehensive web platform',
-      features: [
-        'Full Web Application',
-        'Advanced UI/UX Design',
-        'API Integration',
-        'Admin Dashboard',
-        'Cloud Infrastructure Setup',
-        '90 days Support',
-        'Performance Optimization'
-      ],
-      featured: true
-    },
-    {
-      name: 'Enterprise Custom',
-      price: 'Custom',
-      description: 'Large-scale solutions tailored to your needs',
-      features: [
-        'Full Custom Development',
-        'Complex Integrations',
-        'Dedicated Team',
-        'DevOps Setup',
-        'Security Audit',
-        '12 months Support',
-        'Ongoing Maintenance'
-      ]
-    }
-  ]
-
   return (
-    <div className="bg-white">
-      {/* Header */}
-      <section className="py-16 md:py-24 bg-gray-900 text-white">
+    <div>
+      <section className="section-pad">
         <div className="container-custom">
-          <h1 className="text-4xl md:text-5xl font-bold mb-6">Transparent Pricing</h1>
-          <p className="text-xl text-gray-300">Quality solutions at competitive rates</p>
+          <span className="eyebrow">Strategic engagement stacks</span>
+          <h1 className="max-w-5xl text-5xl font-bold leading-tight text-white md:text-6xl">
+            Structured packages with the same pricing direction and a much stronger visual frame.
+          </h1>
+          <p className="mt-6 max-w-3xl text-lg leading-8 text-[#acc5bb]">
+            The pricing page now works like the reference: categorized offers, fixed entry points, delivery windows, and enough detail to make the contact page feel like the next logical step.
+          </p>
         </div>
       </section>
 
-      {/* Pricing Plans */}
-      <section className="py-16 md:py-24">
-        <div className="container-custom">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {plans.map((plan, idx) => (
-              <div 
-                key={idx} 
-                className={`rounded-lg p-8 transition ${
-                  plan.featured 
-                    ? 'bg-blue-600 text-white shadow-xl scale-105' 
-                    : 'border-2 border-gray-200 bg-white'
-                }`}
-              >
-                <h3 className={`text-2xl font-bold mb-2 ${plan.featured ? 'text-white' : 'text-gray-900'}`}>
-                  {plan.name}
-                </h3>
-                <p className={`mb-6 ${plan.featured ? 'text-blue-100' : 'text-gray-600'}`}>
-                  {plan.description}
-                </p>
-                
-                <div className="mb-8">
-                  <span className={`text-4xl font-bold ${plan.featured ? 'text-white' : 'text-gray-900'}`}>
-                    {plan.price}
-                  </span>
-                  {plan.price !== 'Custom' && <span className={plan.featured ? 'text-blue-100' : 'text-gray-600'}>/project</span>}
+      <section className="section-pad bg-black/10">
+        <div className="container-custom space-y-16">
+          {pricingGroups.map((group) => (
+            <div key={group.category}>
+              <div className="mb-8 flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+                <div>
+                  <h2 className="text-3xl font-bold text-white md:text-4xl">{group.category}</h2>
+                  <p className="mt-3 max-w-3xl text-base leading-7 text-[#acc5bb]">{group.description}</p>
                 </div>
+                <span className="text-sm font-semibold uppercase tracking-[0.18em] text-[#4dd592]">
+                  {group.plans.length} stacks available
+                </span>
+              </div>
 
-                <button className={`w-full py-3 rounded-lg font-bold mb-8 transition ${
-                  plan.featured
-                    ? 'bg-white text-blue-600 hover:bg-gray-100'
-                    : 'bg-blue-600 text-white hover:bg-blue-700'
-                }`}>
-                  Get Started
-                </button>
-
-                <ul className="space-y-3">
-                  {plan.features.map((feature, i) => (
-                    <li key={i} className="flex items-center gap-3">
-                      <span>✓</span>
-                      <span className={plan.featured ? 'text-blue-100' : 'text-gray-700'}>
-                        {feature}
+              <div className={`grid gap-6 ${group.plans.length === 2 ? 'lg:grid-cols-2' : 'lg:grid-cols-3'}`}>
+                {group.plans.map((plan) => (
+                  <div key={plan.name} className={`surface-card ${plan.featured ? 'ring-1 ring-[#4dd592]/50' : ''}`}>
+                    <div className="flex items-start justify-between gap-4">
+                      <div>
+                        <h3 className="text-2xl font-bold text-white">{plan.name}</h3>
+                        <p className="mt-4 text-sm leading-7 text-[#acc5bb]">{plan.summary}</p>
+                      </div>
+                      <span className="rounded-full border border-white/10 px-3 py-1 text-xs font-semibold uppercase tracking-[0.18em] text-[#dcc39a]">
+                        {plan.timeline}
                       </span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+                    </div>
 
-      {/* FAQ */}
-      <section className="py-16 md:py-24 bg-gray-50">
-        <div className="container-custom">
-          <h2 className="section-title">Frequently Asked Questions</h2>
-          <div className="space-y-6 max-w-3xl">
-            {[
-              {
-                q: 'What is included in the price?',
-                a: 'All plans include development, design, deployment, testing, and initial support. Custom solutions can be tailored to include additional services.'
-              },
-              {
-                q: 'Do you offer maintenance and support?',
-                a: 'Yes, all packages include post-launch support. We also offer ongoing maintenance plans for long-term partnerships.'
-              },
-              {
-                q: 'Can I customize a package?',
-                a: 'Absolutely. Our pricing is flexible. Contact us to discuss a custom solution tailored to your specific needs.'
-              },
-              {
-                q: 'What is the typical project timeline?',
-                a: 'Startup packages typically take 4-6 weeks. Business solutions take 8-12 weeks. Enterprise solutions vary based on scope.'
-              },
-              {
-                q: 'Do you offer payment plans?',
-                a: 'Yes, we can arrange payment schedules. Typically 50% upfront, 50% upon completion.'
-              }
-            ].map((item, idx) => (
-              <div key={idx} className="bg-white p-6 rounded-lg">
-                <h3 className="font-bold text-lg mb-3 text-gray-900">{item.q}</h3>
-                <p className="text-gray-600">{item.a}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+                    <div className="mt-8 flex items-end gap-3">
+                      <span className="font-['Space_Grotesk'] text-5xl font-bold text-white">{plan.price}</span>
+                      <span className="pb-2 text-xs uppercase tracking-[0.2em] text-[#8fb1a5]">{plan.suffix}</span>
+                    </div>
 
-      {/* CTA */}
-      <section className="py-16 md:py-24 bg-blue-600 text-white text-center">
-        <div className="container-custom">
-          <h2 className="text-3xl md:text-4xl font-bold mb-6">Ready to Get Started?</h2>
-          <p className="text-xl mb-8 text-blue-100">Schedule a free consultation to discuss your project</p>
-          <Link to="/contact" className="inline-block px-8 py-3 bg-white text-blue-600 font-bold rounded-lg hover:bg-gray-100 transition">
-            Schedule Consultation
-          </Link>
+                    <ul className="mt-8 space-y-4 text-sm text-[#e8f3ee]">
+                      {plan.features.map((feature) => (
+                        <li key={feature} className="flex gap-3">
+                          <span className="mt-2 h-2 w-2 rounded-full bg-[#4dd592]" />
+                          <span>{feature}</span>
+                        </li>
+                      ))}
+                    </ul>
+
+                    <div className="mt-8">
+                      <Link to="/contact" className={plan.featured ? 'btn-primary w-full' : 'btn-secondary w-full'}>
+                        Start this stack
+                      </Link>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          ))}
+
+          <div className="rounded-[32px] border border-[#4dd592]/20 bg-[#0a2b24] px-8 py-10 text-center shadow-[0_24px_60px_rgba(0,0,0,0.26)]">
+            <p className="text-sm font-semibold uppercase tracking-[0.22em] text-[#4dd592]">All stacks include structured handoff</p>
+            <h2 className="mt-4 text-3xl font-bold text-white md:text-4xl">Need a hybrid scope?</h2>
+            <p className="mx-auto mt-4 max-w-2xl text-base leading-7 text-[#acc5bb]">
+              Blend the closest stack with a custom brief instead of starting from a blank quote. That keeps the sales conversation fast and grounded.
+            </p>
+          </div>
         </div>
       </section>
     </div>

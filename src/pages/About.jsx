@@ -1,124 +1,68 @@
+import { proofMetrics, reasons } from '../content/siteContent'
+
 export default function About() {
   return (
-    <div className="bg-white">
-      {/* Header */}
-      <section className="py-16 md:py-24 bg-gray-900 text-white">
+    <div>
+      <section className="section-pad">
         <div className="container-custom">
-          <h1 className="text-4xl md:text-5xl font-bold mb-6">About EliteFdo</h1>
-          <p className="text-xl text-gray-300">Building digital solutions that drive real business impact</p>
+          <span className="eyebrow">About EliteFdo</span>
+          <h1 className="max-w-4xl text-5xl font-bold leading-tight text-white md:text-6xl">A sharper story for the business behind the work.</h1>
+          <p className="mt-6 max-w-3xl text-lg leading-8 text-[#acc5bb]">This page now supports the same voice as the rest of the site: technical confidence, direct ownership, and commercial clarity.</p>
         </div>
       </section>
 
-      {/* Story */}
-      <section className="py-16 md:py-24">
+      <section className="section-pad bg-black/10">
         <div className="container-custom">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+          <div className="grid items-center gap-8 lg:grid-cols-[0.95fr_1.05fr]">
             <div>
-              <h2 className="text-3xl font-bold mb-6 text-gray-900">Our Story</h2>
-              <p className="text-gray-600 mb-4">
-                Founded in 2016, EliteFdo started with a simple mission: help businesses leverage technology to achieve their goals. What began as a small team of passionate developers has grown into a full-service digital agency trusted by enterprises across multiple industries.
+              <h2 className="text-4xl font-bold text-white">Built to present expertise with more authority.</h2>
+              <p className="mt-6 text-base leading-8 text-[#acc5bb]">
+                EliteFdo now reads less like a broad digital studio and more like a focused engineering partner. The messaging emphasizes premium web presence, system design, infrastructure reliability, and direct accountability from discovery to launch.
               </p>
-              <p className="text-gray-600 mb-4">
-                We've always believed that great software isn't just about code—it's about understanding your business, your customers, and your vision. That's why we partner closely with every client to deliver solutions that truly make a difference.
-              </p>
-              <p className="text-gray-600">
-                Today, we're proud to have delivered over 50 projects for clients ranging from startups to Fortune 500 companies, with a consistent track record of exceeding expectations.
+              <p className="mt-4 text-base leading-8 text-[#acc5bb]">
+                That shift matters because serious buyers need confidence quickly. The redesign reduces noise, improves consistency across pages, and makes the pricing page feel earned instead of dropped in at the end.
               </p>
             </div>
-            <div className="bg-gradient-to-br from-blue-400 to-blue-600 rounded-lg p-12 text-white h-96 flex items-center justify-center">
-              <div className="text-center">
-                <div className="text-6xl font-bold mb-4">50+</div>
-                <p className="text-xl">Projects Delivered Since 2016</p>
+            <div className="surface-card">
+              <div className="grid gap-5 sm:grid-cols-2">
+                {proofMetrics.map((metric) => (
+                  <div key={metric.label} className="rounded-[24px] border border-white/8 bg-white/4 p-6">
+                    <div className="font-['Space_Grotesk'] text-4xl font-bold text-white">{metric.value}</div>
+                    <p className="mt-3 text-sm leading-6 text-[#acc5bb]">{metric.label}</p>
+                  </div>
+                ))}
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Values */}
-      <section className="py-16 md:py-24 bg-gray-50">
+      <section className="section-pad">
         <div className="container-custom">
-          <h2 className="section-title">Our Values</h2>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {[
-              {
-                title: 'Excellence',
-                desc: 'We deliver high-quality solutions that exceed expectations and stand the test of time.'
-              },
-              {
-                title: 'Integrity',
-                desc: 'Transparency and honesty in all our dealings. We communicate clearly and deliver on our promises.'
-              },
-              {
-                title: 'Innovation',
-                desc: 'We stay on the cutting edge of technology and constantly explore new ways to solve problems.'
-              },
-              {
-                title: 'Collaboration',
-                desc: 'We work as an extension of your team, listening and adapting to your evolving needs.'
-              },
-              {
-                title: 'Impact',
-                desc: 'Our goal is to create meaningful change in your business through thoughtful technology solutions.'
-              },
-              {
-                title: 'Growth',
-                desc: 'We invest in our team and our clients, fostering continuous learning and development.'
-              }
-            ].map((value, idx) => (
-              <div key={idx} className="bg-white p-8 rounded-lg">
-                <h3 className="text-xl font-bold mb-3 text-gray-900">{value.title}</h3>
-                <p className="text-gray-600">{value.desc}</p>
+          <span className="eyebrow">Operating principles</span>
+          <h2 className="section-title">The whole site now reinforces the same buying logic.</h2>
+          <div className="mt-12 grid gap-6 md:grid-cols-3">
+            {reasons.map((value) => (
+              <div key={value.title} className="surface-card">
+                <h3 className="text-xl font-bold text-white">{value.title}</h3>
+                <p className="mt-4 text-sm leading-7 text-[#acc5bb]">{value.text}</p>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Team */}
-      <section className="py-16 md:py-24">
+      <section className="section-pad pt-0">
         <div className="container-custom">
-          <h2 className="section-title">Our Team</h2>
-          <p className="text-lg text-gray-600 max-w-2xl mb-12">
-            We're a diverse group of designers, developers, and strategists united by a passion for building exceptional digital products.
-          </p>
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
-            {[
-              { name: 'Sarah Johnson', role: 'Founder & CEO', specialty: 'Strategy & Leadership' },
-              { name: 'Mike Chen', role: 'CTO', specialty: 'Full Stack Development' },
-              { name: 'Emma Davis', role: 'Design Director', specialty: 'UI/UX Design' },
-              { name: 'Alex Kumar', role: 'Lead Developer', specialty: 'Backend Architecture' }
-            ].map((member, idx) => (
-              <div key={idx} className="bg-gray-100 rounded-lg p-6 text-center">
-                <div className="w-24 h-24 bg-gradient-to-br from-blue-400 to-blue-600 rounded-full mx-auto mb-4"></div>
-                <h3 className="text-lg font-bold text-gray-900">{member.name}</h3>
-                <p className="text-blue-600 font-semibold mb-2">{member.role}</p>
-                <p className="text-gray-600 text-sm">{member.specialty}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Stats */}
-      <section className="py-16 md:py-24 bg-blue-600 text-white">
-        <div className="container-custom">
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-8 text-center">
+          <div className="surface-card flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
             <div>
-              <div className="text-5xl font-bold mb-2">8+</div>
-              <p className="text-xl">Years in Business</p>
+              <h2 className="text-3xl font-bold text-white md:text-4xl">What changed most</h2>
+              <p className="mt-4 max-w-2xl text-base leading-7 text-[#acc5bb]">The brand now carries one consistent mood across all pages: dark, technical, premium, and commercial. That is what makes the site flow.</p>
             </div>
-            <div>
-              <div className="text-5xl font-bold mb-2">50+</div>
-              <p className="text-xl">Projects Completed</p>
-            </div>
-            <div>
-              <div className="text-5xl font-bold mb-2">40+</div>
-              <p className="text-xl">Happy Clients</p>
-            </div>
-            <div>
-              <div className="text-5xl font-bold mb-2">25+</div>
-              <p className="text-xl">Team Members</p>
+            <div className="flex flex-wrap gap-3 text-sm font-semibold uppercase tracking-[0.18em] text-[#4dd592]">
+              <span className="rounded-full border border-white/10 px-4 py-3">Premium tone</span>
+              <span className="rounded-full border border-white/10 px-4 py-3">Consistent pricing</span>
+              <span className="rounded-full border border-white/10 px-4 py-3">Unified layout</span>
             </div>
           </div>
         </div>

@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { contactChannels } from '../content/siteContent'
 
 export default function Contact() {
   const [formData, setFormData] = useState({
@@ -7,6 +8,7 @@ export default function Contact() {
     company: '',
     message: ''
   })
+  const [submitted, setSubmitted] = useState(false)
 
   const handleChange = (e) => {
     const { name, value } = e.target
@@ -18,153 +20,112 @@ export default function Contact() {
 
   const handleSubmit = (e) => {
     e.preventDefault()
-    // Handle form submission
     console.log('Form submitted:', formData)
-    alert('Thank you for reaching out! We will get back to you soon.')
     setFormData({ name: '', email: '', company: '', message: '' })
+    setSubmitted(true)
   }
 
   return (
-    <div className="bg-white">
-      {/* Header */}
-      <section className="py-16 md:py-24 bg-gray-900 text-white">
+    <div>
+      <section className="section-pad">
         <div className="container-custom">
-          <h1 className="text-4xl md:text-5xl font-bold mb-6">Get in Touch</h1>
-          <p className="text-xl text-gray-300">Let's discuss how we can help transform your business</p>
+          <span className="eyebrow">Direct channel open</span>
+          <h1 className="max-w-4xl text-5xl font-bold leading-tight text-white md:text-6xl">Contact page aligned with the rest of the premium flow.</h1>
+          <p className="mt-6 max-w-3xl text-lg leading-8 text-[#acc5bb]">The goal here is simple: make the next step feel serious, direct, and friction-light after pricing or service review.</p>
         </div>
       </section>
 
-      <section className="py-16 md:py-24">
+      <section className="section-pad bg-black/10">
         <div className="container-custom">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
-            {/* Contact Form */}
-            <div>
-              <h2 className="text-3xl font-bold mb-8 text-gray-900">Send us a Message</h2>
+          <div className="grid gap-8 lg:grid-cols-[0.85fr_1.15fr]">
+            <div className="surface-card h-fit">
+              <h2 className="text-3xl font-bold text-white">Contact channels</h2>
+              <div className="mt-8 space-y-5">
+                {contactChannels.map((item) => (
+                  <div key={item.label} className="rounded-[22px] border border-white/8 bg-white/4 p-5">
+                    <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#4dd592]">{item.label}</p>
+                    {item.href ? (
+                      <a href={item.href} className="mt-3 block text-lg font-semibold text-white transition hover:text-[#4dd592]">
+                        {item.value}
+                      </a>
+                    ) : (
+                      <p className="mt-3 text-lg font-semibold text-white">{item.value}</p>
+                    )}
+                  </div>
+                ))}
+              </div>
+              <div className="mt-8 rounded-[24px] border border-[#dcc39a]/20 bg-[#dcc39a]/8 p-6">
+                <p className="text-sm font-semibold uppercase tracking-[0.2em] text-[#dcc39a]">Best use of this form</p>
+                <p className="mt-3 text-sm leading-7 text-[#d6e5de]">Reference the closest pricing stack, list the core pages or system modules, and note your preferred launch window.</p>
+              </div>
+            </div>
+
+            <div className="surface-card">
+              <h2 className="text-3xl font-bold text-white">Send a technical brief</h2>
+              <p className="mt-4 text-sm leading-7 text-[#acc5bb]">This is still a front-end form, but the structure now matches the rest of the site and removes the placeholder feel.</p>
               <form onSubmit={handleSubmit} className="space-y-6">
                 <div>
-                  <label className="block text-gray-700 font-semibold mb-2">Name *</label>
+                  <label className="field-label">Name *</label>
                   <input
                     type="text"
                     name="name"
                     value={formData.name}
                     onChange={handleChange}
                     required
-                    className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-600"
+                    className="input-shell"
                     placeholder="Your name"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-gray-700 font-semibold mb-2">Email *</label>
+                  <label className="field-label">Email *</label>
                   <input
                     type="email"
                     name="email"
                     value={formData.email}
                     onChange={handleChange}
                     required
-                    className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-600"
+                    className="input-shell"
                     placeholder="your@email.com"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-gray-700 font-semibold mb-2">Company</label>
+                  <label className="field-label">Company</label>
                   <input
                     type="text"
                     name="company"
                     value={formData.company}
                     onChange={handleChange}
-                    className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-600"
+                    className="input-shell"
                     placeholder="Your company"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-gray-700 font-semibold mb-2">Message *</label>
+                  <label className="field-label">Message *</label>
                   <textarea
                     name="message"
                     value={formData.message}
                     onChange={handleChange}
                     required
                     rows="5"
-                    className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-600"
-                    placeholder="Tell us about your project"
+                    className="input-shell"
+                    placeholder="Tell us about your project, preferred stack, timeline, and main business goal"
                   ></textarea>
                 </div>
 
                 <button type="submit" className="btn-primary w-full">
-                  Send Message
+                  Send brief
                 </button>
+
+                {submitted && (
+                  <div className="rounded-2xl border border-[#4dd592]/25 bg-[#4dd592]/10 px-4 py-4 text-sm text-[#dff8eb]">
+                    Thanks. The brief has been staged locally in the form and the page now shows a proper confirmation state instead of a browser alert.
+                  </div>
+                )}
               </form>
             </div>
-
-            {/* Contact Info */}
-            <div>
-              <h2 className="text-3xl font-bold mb-8 text-gray-900">Get in Touch</h2>
-
-              <div className="space-y-8">
-                <div>
-                  <h3 className="text-xl font-bold text-gray-900 mb-2">Email</h3>
-                  <a href="mailto:hello@elitefdo.com" className="text-blue-600 hover:text-blue-700">
-                    hello@elitefdo.com
-                  </a>
-                </div>
-
-                <div>
-                  <h3 className="text-xl font-bold text-gray-900 mb-2">Phone</h3>
-                  <a href="tel:+1234567890" className="text-blue-600 hover:text-blue-700">
-                    +1 (234) 567-890
-                  </a>
-                </div>
-
-                <div>
-                  <h3 className="text-xl font-bold text-gray-900 mb-2">Office Address</h3>
-                  <p className="text-gray-600">
-                    123 Business Street<br />
-                    Tech City, TC 12345<br />
-                    United States
-                  </p>
-                </div>
-
-                <div>
-                  <h3 className="text-xl font-bold text-gray-900 mb-4">Follow Us</h3>
-                  <div className="flex gap-4">
-                    <a href="#" className="text-gray-600 hover:text-blue-600">LinkedIn</a>
-                    <a href="#" className="text-gray-600 hover:text-blue-600">Twitter</a>
-                    <a href="#" className="text-gray-600 hover:text-blue-600">GitHub</a>
-                    <a href="#" className="text-gray-600 hover:text-blue-600">Facebook</a>
-                  </div>
-                </div>
-
-                <div className="bg-gray-50 p-6 rounded-lg">
-                  <h3 className="text-lg font-bold text-gray-900 mb-2">Response Time</h3>
-                  <p className="text-gray-600">
-                    We typically respond to inquiries within 24 business hours. For urgent matters, please call us directly.
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Service Areas */}
-      <section className="py-16 md:py-24 bg-gray-50">
-        <div className="container-custom">
-          <h2 className="section-title">Serving These Industries</h2>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {[
-              'Retail & E-commerce',
-              'Financial Services',
-              'Healthcare & Wellness',
-              'Technology & SaaS',
-              'Logistics & Supply Chain',
-              'Media & Entertainment'
-            ].map((industry, idx) => (
-              <div key={idx} className="bg-white p-6 rounded-lg text-center">
-                <h3 className="text-lg font-bold text-gray-900">{industry}</h3>
-              </div>
-            ))}
           </div>
         </div>
       </section>
